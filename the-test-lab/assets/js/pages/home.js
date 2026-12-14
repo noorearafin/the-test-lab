@@ -16,6 +16,31 @@
         </a>`).join('')}
     </div>`).join('');
 
+  // Demo apps: realistic products to test, one live at a time
+  const APPS = [
+    { slug: 'bank', name: 'LabBank', kind: 'Retail banking', color: '#0B6E4F', live: true, desc: 'Sign in with a one-time code, send money, add payees, check statements and freeze a card.', skills: ['Two-step login', 'Money maths', 'Downloads', 'Session timeout'] },
+    { slug: 'cloud', name: 'LabCloud', kind: 'B2B SaaS workspace', color: '#3B3FD8', desc: 'Invite a team, change roles, move tasks on a board and upgrade a plan.', skills: ['Roles & permissions', 'Drag & drop', 'Data tables'] },
+    { slug: 'pay', name: 'LabPay', kind: 'Fintech wallet', color: '#7A3FD8', desc: 'Verify your identity, top up, send money by phone and exchange currency.', skills: ['Wizards', 'File upload', 'Async status'] },
+    { slug: 'tax', name: 'LabTax', kind: 'Tax e-filing', color: '#B7791F', desc: 'Register, declare income, work out tax by slab, pay and download a receipt.', skills: ['Long forms', 'Calculations', 'Save draft'] },
+    { slug: 'studio', name: 'LabStudio', kind: 'Video editing & live streaming', color: '#D23B3B', desc: 'Trim clips on a timeline, add captions, then go live with chat and viewer counts.', skills: ['Video & media', 'Timeline drag', 'Live updates'] },
+    { slug: 'mart', name: 'LabMart', kind: 'Online shop', color: '#0E8F7E', desc: 'Search a catalogue, fill a cart, apply coupons and check out with a card form.', skills: ['End-to-end flow', 'Iframes', 'Coupons'] }
+  ];
+  const demoEl = $('#demoApps');
+  if (demoEl) {
+    demoEl.innerHTML = APPS.map(a => {
+      const inner = `
+        <div class="demo-top"><span class="demo-mark" style="background:${a.color}">${a.name.slice(3, 4)}</span><span class="demo-status ${a.live ? 'live' : 'soon'}">${a.live ? 'Live' : 'Coming soon'}</span></div>
+        <div><h3>${a.name}</h3><p class="kind">${a.kind}</p></div>
+        <p class="desc">${a.desc}</p>
+        <ul class="demo-skills">${a.skills.map(s => `<li>${s}</li>`).join('')}</ul>
+        <div class="demo-foot">${a.live ? `<span class="go">Open ${a.name} →</span><span class="later">12 scenarios</span>` : '<span class="later">In the build queue</span>'}</div>`;
+      return a.live
+        ? `<a class="demo-card" href="apps/${a.slug}/index.html" data-testid="demo-card-${a.slug}">${inner}</a>`
+        : `<div class="demo-card soon" data-testid="demo-card-${a.slug}" aria-disabled="true">${inner}</div>`;
+    }).join('');
+    [['perkIconGuide', 'info'], ['perkIconScen', 'list'], ['perkIconBug', 'activity']].forEach(([id, ic]) => { const el = $('#' + id); if (el) el.innerHTML = icon(ic); });
+  }
+
   // Code samples
   const k = s => `<span class="tok-k">${s}</span>`, s = t => `<span class="tok-s">${t}</span>`,
         f = t => `<span class="tok-f">${t}</span>`, c = t => `<span class="tok-c">${t}</span>`;

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="LabBank is a demo online bank for practising test automation: two-step sign-in, transfers, payees, statements and card controls, with a learner guide and bug-hunt mode.">
+  <title>LabBank | Demo apps | The Test Lab</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0E1525">
+  <script>try{if(localStorage.getItem('tl-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="bank.css">
+  <script src="bank.js" defer></script>
+</head>
+<body data-app="bank">
+<div class="lab gut" role="region" aria-label="Lab toolbar">
+ <div class="in">
+  <div class="crumb"><span class="hide"><a href="../../index.html" data-testid="lab-home-link">The Test Lab</a> › <a href="../../index.html#demo-apps" data-testid="lab-apps-link">Demo apps</a> › </span><b>LabBank</b></div>
+  <div class="sp"></div>
+  <button class="lbtn" id="bugHuntBtn" data-testid="lab-bug-hunt" role="switch" aria-checked="false" title="Turn on 5 planted bugs"><span class="sw"></span><span>Bugs</span></button>
+  <button class="lbtn" id="resetBtn" data-testid="lab-reset">Reset data</button>
+  <button class="lbtn on" id="guideBtn" data-testid="lab-guide-toggle" aria-expanded="true" aria-controls="guide">Guide</button>
+ </div>
+</div>
+
+<header class="bhead gut" id="bankHeader" hidden>
+ <div class="in">
+  <div class="logo"><i></i>LabBank</div>
+  <nav class="nav" aria-label="Online banking" id="nav"></nav>
+  <div class="who"><span id="whoName" data-testid="header-user"></span><button class="btn link" id="logoutBtn" data-testid="logout">Sign out</button></div>
+ </div>
+</header>
+
+<main class="gut" id="view" tabindex="-1"></main>
+
+<aside class="guide" id="guide" aria-label="Learner guide">
+ <div class="ghead"><h2 id="gTitle">Guide</h2><button class="btn link" id="guideClose" data-testid="guide-close" aria-label="Close guide">Close</button></div>
+ <div class="gtabs" role="tablist" id="gtabs"></div>
+ <div class="gbody" id="gbody"></div>
+</aside>
+
+<div id="veil" class="veil" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

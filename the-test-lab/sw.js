@@ -2,7 +2,7 @@
    Caches the site so it keeps working without a network connection.
    HTML is fetched from the network first, so you always test the latest page;
    assets are served from the cache and refreshed in the background. */
-const VERSION = 'the-test-lab-v1';
+const VERSION = 'the-test-lab-v2';
 const BASE = new URL('./', self.registration.scope).pathname;
 
 const PAGES = ['forms', 'dropdowns', 'checkboxes', 'buttons', 'alerts', 'windows', 'frames', 'links', 'storage',
@@ -14,6 +14,7 @@ const SCRIPTS = ['home', 'forms', 'dropdowns', 'checkboxes', 'buttons', 'alerts'
 const FONTS = ['plus-jakarta-sans-latin-400-normal', 'plus-jakarta-sans-latin-500-normal',
   'plus-jakarta-sans-latin-600-normal', 'plus-jakarta-sans-latin-700-normal', 'plus-jakarta-sans-latin-800-normal',
   'jetbrains-mono-latin-400-normal', 'jetbrains-mono-latin-500-normal'];
+const APPS = ['bank'];
 
 const ASSETS = [
   BASE, BASE + 'index.html', BASE + 'manifest.webmanifest',
@@ -21,7 +22,8 @@ const ASSETS = [
   BASE + 'assets/files/sample.txt', BASE + 'assets/files/sample.json', BASE + 'assets/files/upload-me.txt',
   ...PAGES.map(p => `${BASE}pages/${p}.html`),
   ...SCRIPTS.map(s => `${BASE}assets/js/pages/${s}.js`),
-  ...FONTS.map(f => `${BASE}assets/fonts/${f}.woff2`)
+  ...FONTS.map(f => `${BASE}assets/fonts/${f}.woff2`),
+  ...APPS.flatMap(a => [`${BASE}apps/${a}/index.html`, `${BASE}apps/${a}/${a}.css`, `${BASE}apps/${a}/${a}.js`])
 ];
 
 self.addEventListener('install', event => {
