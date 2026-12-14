@@ -101,7 +101,7 @@ Alongside the component pages, The Test Lab has demo apps that look and work lik
 | App | Domain | Status |
 |-----|--------|--------|
 | [LabBank](the-test-lab/apps/bank/index.html) | Retail banking: two-step sign-in, transfers, payees, statements, card controls | Live |
-| LabCloud | B2B SaaS workspace | Coming soon |
+| [LabCloud](the-test-lab/apps/cloud/index.html) | B2B SaaS workspace: roles and permissions, Kanban board, seats and invites, billing, feature flags, audit log | Live |
 | LabPay | Fintech wallet | Coming soon |
 | LabTax | Tax e-filing | Coming soon |
 | LabStudio | Video editing and live streaming | Coming soon |
@@ -113,6 +113,8 @@ Every app has a dark lab toolbar on top with:
 - **Scenarios**: 12 tests to automate, from easy to hard.
 - **Bug hunt**: switch on 5 planted bugs, find them, then write tests that catch them.
 - **Reset data**: put every account back to its seed data so tests are repeatable.
+
+LabCloud test accounts: `olivia@acme.test` (Owner), `aaron@acme.test` (Admin), `mia@acme.test` (Member) and `victor@acme.test` (Viewer), all with password `Cloud@123`. Its Guide also has a Network switch to make saves slow or fail. Example tests are in `examples/playwright/tests/labcloud.spec.js`.
 
 LabBank test accounts: `alex`, `newuser` and `locked`, all with password `Bank@123`. The one-time code is `123456` (`654321` after a resend). Example tests are in `examples/playwright/tests/labbank.spec.js`.
 
@@ -208,7 +210,7 @@ Two links on the *Links & images* page point at `httpbin.org` on purpose, to giv
 │   ├── sw.js                      Service worker for offline use
 │   ├── manifest.webmanifest       Lets the site be installed as an app
 │   ├── package.json               `npm start` serves the site on port 3000
-│   ├── apps/                      Demo apps (bank/ is LabBank)
+│   ├── apps/                      Demo apps (bank/ is LabBank, cloud/ is LabCloud)
 │   └── assets/
 │       ├── css/styles.css         Design system (light and dark themes)
 │       ├── js/layout.js           Shared header, sidebar, event log and helpers
