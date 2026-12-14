@@ -116,6 +116,7 @@
           <a href="${ROOT}/index.html" ${CURRENT === 'home' ? 'aria-current="page"' : ''} data-testid="nav-home">Home</a>
           <a href="${pageUrl('forms')}" ${CURRENT && CURRENT !== 'home' ? 'aria-current="page"' : ''} data-testid="nav-practice">Practice</a>
           <a href="${ROOT}/index.html#components" data-testid="nav-components">Components</a>
+          <a href="${ROOT}/index.html#demo-apps" data-testid="nav-demo-apps">Demo apps<span class="nav-new">New</span></a>
           <a href="${ROOT}/index.html#get-started" data-testid="nav-get-started">Run locally</a>
         </nav>
         <div class="header-actions">
