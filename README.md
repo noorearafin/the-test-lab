@@ -103,7 +103,7 @@ Alongside the component pages, The Test Lab has demo apps that look and work lik
 | [LabBank](the-test-lab/apps/bank/index.html) | Retail banking: two-step sign-in, transfers, payees, statements, card controls | Live |
 | [LabCloud](the-test-lab/apps/cloud/index.html) | B2B SaaS workspace: roles and permissions, Kanban board, seats and invites, billing, feature flags, audit log | Live |
 | [LabPay](the-test-lab/apps/pay/index.html) | Fintech wallet: identity check (KYC), PIN step-up, idempotent payments, test cards with 3-D Secure, currency exchange with a quote lock, refunds | Live |
-| LabTax | Tax e-filing | Coming soon |
+| [LabTax](the-test-lab/apps/tax/index.html) | Tax e-filing: registration, a 5-step tax return with autosave and tax bands, payments by card or bank transfer, PDF receipts, refunds | Live |
 | LabStudio | Video editing and live streaming | Coming soon |
 | LabMart | Online shop | Coming soon |
 
@@ -117,6 +117,8 @@ Every app has a dark lab toolbar on top with:
 LabCloud test accounts: `olivia@acme.test` (Owner), `aaron@acme.test` (Admin), `mia@acme.test` (Member) and `victor@acme.test` (Viewer), all with password `Cloud@123`. Its Guide also has a Network switch to make saves slow or fail. Example tests are in `examples/playwright/tests/labcloud.spec.js`.
 
 LabPay test accounts sign in with a phone number and PIN: `555 0101` / `246810` (Nadia, verified), `555 0102` / `135790` (Omar, not verified) and `555 0103` / `112233` (Lena, identity check rejected). Test cards: `4242 4242 4242 4242` works, `4000 0000 0000 0002` is declined and `4000 0000 0000 3220` asks for 3-D Secure (code `1234`). Example tests are in `examples/playwright/tests/labpay.spec.js`.
+
+LabTax test accounts sign in with a Taxpayer ID and the password `Tax@123`: `123-456-789` (Amina, return not started), `234-567-890` (Daniel, draft return) and `345-678-901` (Grace, filed, refund on hold). The filing deadline is 45 days after Reset data. Example tests are in `examples/playwright/tests/labtax.spec.js`.
 
 LabBank test accounts: `alex`, `newuser` and `locked`, all with password `Bank@123`. The one-time code is `123456` (`654321` after a resend). Example tests are in `examples/playwright/tests/labbank.spec.js`.
 
@@ -212,7 +214,7 @@ Two links on the *Links & images* page point at `httpbin.org` on purpose, to giv
 │   ├── sw.js                      Service worker for offline use
 │   ├── manifest.webmanifest       Lets the site be installed as an app
 │   ├── package.json               `npm start` serves the site on port 3000
-│   ├── apps/                      Demo apps (bank/ LabBank, cloud/ LabCloud, pay/ LabPay)
+│   ├── apps/                      Demo apps (bank/, cloud/, pay/, tax/)
 │   └── assets/
 │       ├── css/styles.css         Design system (light and dark themes)
 │       ├── js/layout.js           Shared header, sidebar, event log and helpers

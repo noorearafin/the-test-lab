@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="LabTax is a demo tax e-filing portal for practising test automation: registration, a 5-step tax return with autosave, repeating income rows and a progressive tax slab breakdown, payments by card or bank transfer, PDF receipts and refunds.">
+  <title>LabTax | Demo apps | The Test Lab</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0E1525">
+  <script>try{if(localStorage.getItem('tl-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <link rel="stylesheet" href="tax.css">
+  <script src="tax.js" defer></script>
+</head>
+<body data-app="tax">
+<div class="lab gut" role="region" aria-label="Lab toolbar">
+ <div class="in">
+  <div class="crumb"><span class="hide"><a href="../../index.html" data-testid="lab-home-link">The Test Lab</a> › <a href="../../index.html#demo-apps" data-testid="lab-apps-link">Demo apps</a> › </span><b>LabTax</b></div>
+  <span id="netPill" class="netpill" hidden data-testid="lab-network-pill"></span>
+  <div class="sp"></div>
+  <button class="lbtn" id="bugHuntBtn" data-testid="lab-bug-hunt" role="switch" aria-checked="false" title="Turn on 5 planted bugs"><span class="sw"></span><span>Bugs</span></button>
+  <button class="lbtn" id="resetBtn" data-testid="lab-reset">Reset data</button>
+  <button class="lbtn on" id="guideBtn" data-testid="lab-guide-toggle" aria-expanded="true" aria-controls="guide">Guide</button>
+ </div>
+</div>
+
+<div id="root"></div>
+
+<aside class="guide" id="guide" aria-label="Learner guide">
+ <div class="ghead"><h2 id="gTitle">Guide</h2><button class="btn link" id="guideClose" data-testid="guide-close" aria-label="Close guide">Close</button></div>
+ <div class="gtabs" role="tablist" id="gtabs"></div>
+ <div class="gbody" id="gbody"></div>
+</aside>
+
+<div id="veil" class="veil" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
