@@ -22,7 +22,7 @@
     { slug: 'cloud', name: 'LabCloud', kind: 'B2B SaaS workspace', color: '#2F6FED', live: true, desc: 'Invite a team, change roles, move tasks on a board and upgrade a plan.', skills: ['Roles & permissions', 'Drag & drop', 'Data tables'] },
     { slug: 'pay', name: 'LabPay', kind: 'Fintech wallet', color: '#7A3FD8', live: true, desc: 'Verify your identity, top up, send money by phone and exchange currency.', skills: ['KYC wizard', '3-D Secure iframe', 'Idempotency', 'Fake clock'] },
     { slug: 'tax', name: 'LabTax', kind: 'Tax e-filing', color: '#B7791F', live: true, desc: 'Register, declare income, work out tax by slab, pay and download a receipt.', skills: ['Long forms', 'Tax maths', 'Autosave', 'PDF downloads'] },
-    { slug: 'studio', name: 'LabStudio', kind: 'Video editing & live streaming', color: '#D23B3B', desc: 'Trim clips on a timeline, add captions, then go live with chat and viewer counts.', skills: ['Video & media', 'Timeline drag', 'Live updates'] },
+    { slug: 'studio', name: 'LabStudio', kind: 'Video editing & live streaming', color: '#D23B3B', live: true, desc: 'Upload media, trim and split clips on a timeline, render exports, then go live with chat moderation.', skills: ['Drag & trim', 'Undo / redo', 'Render queue', 'Live chat'] },
     { slug: 'mart', name: 'LabMart', kind: 'Online shop', color: '#0E8F7E', desc: 'Search a catalogue, fill a cart, apply coupons and check out with a card form.', skills: ['End-to-end flow', 'Iframes', 'Coupons'] }
   ];
   const demoEl = $('#demoApps');
