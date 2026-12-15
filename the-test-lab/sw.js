@@ -1,8 +1,8 @@
 /* The Test Lab service worker.
    Caches the site so it keeps working without a network connection.
-   HTML is fetched from the network first, so you always test the latest page;
-   assets are served from the cache and refreshed in the background. */
-const VERSION = 'the-test-lab-v7';
+   Every file is fetched from the network first and checked against the server,
+   so a new deploy shows up on the next load. The cache is only used offline. */
+const VERSION = 'the-test-lab-v8';
 const BASE = new URL('./', self.registration.scope).pathname;
 
 const PAGES = ['forms', 'dropdowns', 'checkboxes', 'buttons', 'alerts', 'windows', 'frames', 'links', 'storage',
@@ -29,7 +29,7 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(VERSION)
-      .then(cache => Promise.all(ASSETS.map(url => cache.add(url).catch(() => { /* skip missing file */ }))))
+      .then(cache => Promise.all(ASSETS.map(url => cache.add(new Request(url, { cache: 'reload' })).catch(() => { /* skip missing file */ }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -45,23 +45,17 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  const isPage = req.mode === 'navigate';
 
-  if (isHtml) {
-    event.respondWith(
-      fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then(hit => hit || caches.match(BASE + 'index.html')))
-    );
-    return;
-  }
-
+  // 'no-cache' makes the browser check with the server instead of reusing a
+  // copy it saved earlier, so an old stylesheet or script never sticks around.
   event.respondWith(
-    caches.match(req).then(hit => {
-      const network = fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
-        .catch(() => hit);
-      return hit || network;
-    })
+    fetch(isPage ? req : new Request(req, { cache: 'no-cache' }))
+      .then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: !isPage })
+        .then(hit => hit || (isPage ? caches.match(BASE + 'index.html') : Response.error())))
   );
 });

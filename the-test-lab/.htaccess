@@ -1,0 +1,8 @@
+# Ask browsers to check for a newer copy of pages, styles and scripts on every
+# load. Unchanged files come back as a quick "304 Not Modified", so this costs
+# little, and a new deploy is never hidden behind a week-old cached file.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
