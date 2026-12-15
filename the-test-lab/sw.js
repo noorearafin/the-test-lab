@@ -2,7 +2,7 @@
    Caches the site so it keeps working without a network connection.
    HTML is fetched from the network first, so you always test the latest page;
    assets are served from the cache and refreshed in the background. */
-const VERSION = 'the-test-lab-v3';
+const VERSION = 'the-test-lab-v4';
 const BASE = new URL('./', self.registration.scope).pathname;
 
 const PAGES = ['forms', 'dropdowns', 'checkboxes', 'buttons', 'alerts', 'windows', 'frames', 'links', 'storage',
@@ -14,7 +14,7 @@ const SCRIPTS = ['home', 'forms', 'dropdowns', 'checkboxes', 'buttons', 'alerts'
 const FONTS = ['plus-jakarta-sans-latin-400-normal', 'plus-jakarta-sans-latin-500-normal',
   'plus-jakarta-sans-latin-600-normal', 'plus-jakarta-sans-latin-700-normal', 'plus-jakarta-sans-latin-800-normal',
   'jetbrains-mono-latin-400-normal', 'jetbrains-mono-latin-500-normal'];
-const APPS = ['bank', 'cloud'];
+const APPS = ['bank', 'cloud', 'pay'];
 
 const ASSETS = [
   BASE, BASE + 'index.html', BASE + 'manifest.webmanifest',

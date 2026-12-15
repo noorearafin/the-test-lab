@@ -20,7 +20,7 @@
   const APPS = [
     { slug: 'bank', name: 'LabBank', kind: 'Retail banking', color: '#0B6E4F', live: true, desc: 'Sign in with a one-time code, send money, add payees, check statements and freeze a card.', skills: ['Two-step login', 'Money maths', 'Downloads', 'Session timeout'] },
     { slug: 'cloud', name: 'LabCloud', kind: 'B2B SaaS workspace', color: '#2F6FED', live: true, desc: 'Invite a team, change roles, move tasks on a board and upgrade a plan.', skills: ['Roles & permissions', 'Drag & drop', 'Data tables'] },
-    { slug: 'pay', name: 'LabPay', kind: 'Fintech wallet', color: '#7A3FD8', desc: 'Verify your identity, top up, send money by phone and exchange currency.', skills: ['Wizards', 'File upload', 'Async status'] },
+    { slug: 'pay', name: 'LabPay', kind: 'Fintech wallet', color: '#7A3FD8', live: true, desc: 'Verify your identity, top up, send money by phone and exchange currency.', skills: ['KYC wizard', '3-D Secure iframe', 'Idempotency', 'Fake clock'] },
     { slug: 'tax', name: 'LabTax', kind: 'Tax e-filing', color: '#B7791F', desc: 'Register, declare income, work out tax by slab, pay and download a receipt.', skills: ['Long forms', 'Calculations', 'Save draft'] },
     { slug: 'studio', name: 'LabStudio', kind: 'Video editing & live streaming', color: '#D23B3B', desc: 'Trim clips on a timeline, add captions, then go live with chat and viewer counts.', skills: ['Video & media', 'Timeline drag', 'Live updates'] },
     { slug: 'mart', name: 'LabMart', kind: 'Online shop', color: '#0E8F7E', desc: 'Search a catalogue, fill a cart, apply coupons and check out with a card form.', skills: ['End-to-end flow', 'Iframes', 'Coupons'] }
